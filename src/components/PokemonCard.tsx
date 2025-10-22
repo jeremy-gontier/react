@@ -1,4 +1,13 @@
-function PokemonCard({ pokemon }) {
+interface Pokemon {
+  name: string;
+  imgSrc?: string;
+}
+
+interface PokemonProps {
+  pokemon: Pokemon;
+}
+
+function PokemonCard({ pokemon }: PokemonProps) {
   return (
     <figure>
       {pokemon.imgSrc !== undefined ? (
