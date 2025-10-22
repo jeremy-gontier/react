@@ -1,5 +1,5 @@
-import "./App.css";
 import PokemonCard from "./components/PokemonCard";
+import { useState } from "react";
 
 const pokemonList = [
   {
@@ -13,10 +13,19 @@ const pokemonList = [
 ];
 
 function App() {
+  const [PokemonName, setPokemonName] = useState("bulbasaur");
+  const choix = pokemonList.findIndex((p) => p.name === PokemonName);
+
   return (
     <div>
-      <PokemonCard pokemon={pokemonList[0]} />
-      <PokemonCard pokemon={pokemonList[1]} />
+      <button type="button" onClick={() => setPokemonName("mew")}>
+        mew
+      </button>
+      <button type="button" onClick={() => setPokemonName("bulbasaur")}>
+        bulbasaur
+      </button>
+
+      <PokemonCard pokemon={pokemonList[choix]} />
     </div>
   );
 }
